@@ -1,20 +1,23 @@
 # My Portfolio
 
-A React site that shows the projects I built in Level 2.
+Portfolio cards, img, 
 
 ## Components
 
-| Component                   | What it shows                                     | Where its values come from     |
-| --------------------------- | ------------------------------------------------- | ------------------------------ |
-| `Header`                    | my name and a line about me                       | typed into the JSX             |
-| `Fortune`                   | a random fortune                                  | a list and `randomNumber`      |
-| `Footer`                    | &copy; and the current year                       | the year the page is opened    |
-| `DataPlaylistPortfolioCard` | one project: its name, description, and two links | variables inside the component |
-|                             |                                                   |                                |
+| Component | What it shows | Where its values come from | What it remembers |
+| --- | --- | --- | --- |
+| `Header` | my name | written in the component |
+| `Hero` | my hero photos | `heroPhoto`, which calls `imageUrl` | which photo is showing, and whether it is in color |
+| `ClickLabPortfolioCard` | one project: its name, description, and two links | variables inside the component | its likes, and whether it shows more |
+| `Fortune` | a random fortune | a list and `randomNumber` | which fortune is showing |
+
+| `DataPlaylistPortfolioCard` | one project: its name, description, and two links | variables inside the component | its likes |
+| `Footer` | © year and my name | `new Date()` |
 
 ## What I'm adding next
 
--
+- Color and Black and White buttons on my hero
+- a New Fortune button
 
 ## Built with
 

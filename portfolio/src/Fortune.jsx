@@ -1,13 +1,22 @@
+import { useState } from "react";
 
-const randomNumber = (min, max) => {
-  return Math.floor(Math.random() * (max - min + 1)) + min
-}
+const randomNumber = (min, max) =>
+  Math.floor(Math.random() * (max - min + 1)) + min;
 
 function Fortune() {
-  let fortunes = ["Ship it.", "Read the error.", "Commit early."];
-  let index = randomNumber(0, fortunes.length - 1);
-  return <p>{fortunes[index]}</p>;
+  const fortunes = ["Ship it.", "Read the error.", "Commit early."];
+  const [index, setIndex] = useState(randomNumber(0, fortunes.length - 1));
+
+  const newFortune = () => {
+    setIndex(randomNumber(0, fortunes.length - 1));
+  };
+
+  return (
+    <div>
+      <p>{fortunes[index]}</p>
+      <button onClick={newFortune}>New Fortune</button>
+    </div>
+  );
 }
 
-
-export default Fortune
+export default Fortune;
