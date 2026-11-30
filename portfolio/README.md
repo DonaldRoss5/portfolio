@@ -1,24 +1,26 @@
 # My Portfolio
 
-Portfolio cards, img, 
+A React portfolio built with Vite and Pico. It shows a hero photo with controls, a fortune, and cards for my Level 2 projects.
+
+Live site: https://portfolioross.netlify.app
 
 ## Components
 
-| Component | What it shows | Where its values come from | What it remembers |
-| --- | --- | --- | --- |
-| `Header` | my name | written in the component |
-| `Hero` | my hero photos | `heroPhoto`, which calls `imageUrl` | which photo is showing, and whether it is in color |
-| `ClickLabPortfolioCard` | one project: its name, description, and two links | variables inside the component | its likes, and whether it shows more |
-| `Fortune` | a random fortune | a list and `randomNumber` | which fortune is showing |
+| Component | What it shows | Where its values come from | What it remembers | What it receives |
+| --- | --- | --- | --- | --- |
+| `App` | the whole page | `projects.js` | - | - |
+| `Header` | my name | written in the component | - | - |
+| `Hero` | my hero photo | a list of photo objects and `heroPhoto`, which calls `imageUrl` | which photo is showing, and whether it is in color | - |
+| `PhotoControls` | the hero's buttons | `Hero` | - | `onNext`, `onPrevious`, `onColor`, `onBlackAndWhite` |
+| `Fortune` | a random fortune | a list and `randomNumber` | which fortune is showing | - |
+| `ProjectCard` | one project: its name, description, details, and two links | `projects.js`, through `App` | its likes, and whether it shows more | `project` |
+| `Footer` | © year and my name | `new Date()` | - | - |
 
-| `DataPlaylistPortfolioCard` | one project: its name, description, and two links | variables inside the component | its likes |
-| `Footer` | © year and my name | `new Date()` |
-
-## What I'm adding next
+## What I've added
 
 - Color and Black and White buttons on my hero
+- Next and Previous buttons that start over at the ends
 - a New Fortune button
-
-## Built with
-
-React, Vite, Bun, and Pico CSS.
+- a Like button and Show More on every card
+- one `ProjectCard` for every project, fed from `projects.js`
+- the hero's buttons in their own `PhotoControls` component
