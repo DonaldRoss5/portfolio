@@ -2,8 +2,9 @@ import Header from "./Header";
 import Fortune from "./Fortune";
 import Footer from "./Footer";
 import Hero from "./Hero";
-import HelloWorldPortfolioCard from "./HelloWoldPortfolioCard";
-import PotterHousePortfolioCard from "./PotterHousePortfolioCard";
+
+import ProjectCard from "./ProjectCard.jsx";
+import projects from "./projects.js";
 
 function App() {
   return (
@@ -13,8 +14,8 @@ function App() {
       <p>My birthday is November 24, 1985.</p>
       <p>This will be my main project and portfolio for this course </p>
       <Fortune />
-      <HelloWorldPortfolioCard />
-      <PotterHousePortfolioCard />
+      <ProjectCard project={projects[0]} />
+      <ProjectCard project={projects[1]} />
       <Footer />
     </div>
   );
