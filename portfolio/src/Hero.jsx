@@ -1,6 +1,7 @@
 import { useState } from "react";
 import heroPhoto from "./hero-photo.js";
 import "./hero.css";
+import PhotoControls from "./PhotoControls.jsx";
 
 function Hero() {
   const photos = [
@@ -49,21 +50,25 @@ function Hero() {
 
   const { id, description } = photos[index];
 
-  const [src, alt] = heroPhoto({ photo: id, width: 1200, height: 500, sat, description })
-
+  const [src, alt] = heroPhoto({
+    photo: id,
+    width: 1200,
+    height: 500,
+    sat,
+    description,
+  });
 
   return (
     <div>
       <div className="hero">
         <img src={src} alt={alt} />
       </div>
-      <p>
-        <button onClick={previousPhoto}>Previous</button>
-        <button onClick={nextPhoto}>Next</button>
-
-        <button onClick={showColor}>Color</button>
-        <button onClick={showBlackAndWhite}>Black and White</button>
-      </p>
+      <PhotoControls
+        onNext={nextPhoto}
+        onPrevious={previousPhoto}
+        onColor={showColor}
+        onBlackAndWhite={showBlackAndWhite}
+      />
     </div>
   );
 }
