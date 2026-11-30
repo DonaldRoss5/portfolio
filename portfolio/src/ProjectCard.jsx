@@ -1,14 +1,6 @@
 import { useState } from "react";
 
-function HelloWorldPortfolioCard() {
-  const project = {
-    name: "Hello World Portfolio",
-    description: "A card page that loads its list from my own data.",
-    liveUrl: "https://donaldross5.github.io/hello-world-2026/",
-    repoUrl:
-      "https://github.com/DonaldRoss5/hello-world-2026/deployments/github-pages",
-  };
-
+function ProjectCard({ project }) {
   const [likes, setLikes] = useState(0);
   const [open, setOpen] = useState(false);
 
@@ -36,7 +28,10 @@ function HelloWorldPortfolioCard() {
       <p>{text}</p>
       <button onClick={toggleOpen}>{label}</button>
       <p>
-        <a href={project.liveUrl}>https://donaldross5.github.io/hello-world-2026/</a> ·{" "}
+        <a href={project.liveUrl}>
+          https://donaldross5.github.io/hello-world-2026/
+        </a>{" "}
+        ·{" "}
         <a href={project.repoUrl}>
           https://github.com/DonaldRoss5/hello-world-2026/deployments/github-pages
         </a>
@@ -46,4 +41,4 @@ function HelloWorldPortfolioCard() {
   );
 }
 
-export default HelloWorldPortfolioCard;
+export default ProjectCard;
